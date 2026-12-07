@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Radio">
+<meta name="apple-mobile-web-app-title" content="Radio Italiane">
 <meta name="theme-color" content="#1e2129">
-<title>Radio</title>
+<title>Radio Italiane</title>
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%2314161c'/%3E%3Ccircle cx='90' cy='90' r='52' fill='%23ffd23f'/%3E%3Cpath d='M76 66v48l40-24z' fill='%2314161c'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -46,15 +46,16 @@
   #play svg{width:34px;height:34px}
   #play .lbl{font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
   .playing #play{background:var(--panel2);color:var(--accent);box-shadow:inset 0 0 0 4px var(--accent)}
-  .info{flex:1;min-width:0}
-  .status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px;min-height:20px}
+  .info{flex:1 0 auto;min-width:0}
+  .status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:16px;min-height:20px}
+  .status b{color:var(--fg);font-weight:700}
   .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--muted)}
   .playing .dot{background:var(--live);animation:pulse 1.4s infinite}
   @keyframes pulse{50%{opacity:.3}}
   @media (prefers-reduced-motion:reduce){.playing .dot{animation:none}}
-  #name{margin:4px 0 0;font-size:clamp(26px,5vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;
+  #name{margin:0 0 6px;font-size:clamp(26px,5vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .vol{display:flex;align-items:center;gap:12px;flex:0 1 380px}
+  .vol{display:flex;align-items:center;gap:12px;flex:0 1 380px;min-width:0}
   .vol button{flex:none;width:56px;height:56px;border-radius:16px;border:0;background:var(--panel2);color:var(--fg);font-size:30px;font-weight:600}
   .vol button:active{background:#323743}
   .bar{flex:1;height:12px;border-radius:6px;background:var(--panel2);overflow:hidden}
@@ -108,8 +109,8 @@
     <span class="lbl" id="playLbl">Ascolta</span>
   </button>
   <div class="info">
-    <div class="status"><span class="dot"></span><span id="statusText">Pronta</span></div>
-    <div id="name"></div>
+    <div id="name">Radio Italiane</div>
+    <div class="status"><span class="dot"></span><span><b id="station"></b> · <span id="statusText">Pronta</span></span></div>
   </div>
   <div class="vol">
     <button id="down" aria-label="Volume giù">−</button>
@@ -226,7 +227,7 @@ function render(){
   $("icoStop").toggleAttribute("hidden", !playing);
   $("playLbl").textContent = playing ? "Ferma" : "Ascolta";
   $("play").setAttribute("aria-label", (playing ? "Ferma " : "Ascolta ") + current.name);
-  $("name").textContent = current.name;
+  $("station").textContent = current.name;
   $("fill").style.width = Math.round(vol*100) + "%";
   $("pct").textContent = Math.round(vol*100) + "%";
   for (const b of document.querySelectorAll(".t")) {
@@ -348,7 +349,7 @@ async function onError(token){
 }
 function fail(){
   teardown(); playing = false; triedFallback = false; render();
-  status(current.name + " non è raggiungibile ora. Riprova più tardi.");
+  status("non raggiungibile ora, riprova più tardi");
 }
 
 function stop(){
